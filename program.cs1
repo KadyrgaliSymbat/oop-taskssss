@@ -1,0 +1,49 @@
+﻿class Student
+{
+    public string Name;
+    public int Grade1, Grade2, Grade3;
+
+    public double GetAverage()
+    {
+        return (Grade1 + Grade2 + Grade3) / 3.0;
+    }
+
+    public string GetLetterGrade()
+    {
+        double avg = GetAverage();
+        if (avg >= 90) return "A";
+        else if (avg >= 75) return "B";
+        else if (avg >= 60) return "C";
+        else return "F";
+    }
+
+    public void Print()
+    {
+        Console.WriteLine($"{Name} {GetAverage():F2} {GetLetterGrade()}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+      Student[] roster =
+        {
+            new Student { Name="A", Grade1=90, Grade2=80, Grade3=85 },
+            new Student { Name="B", Grade1=70, Grade2=75, Grade3=72 },
+            new Student { Name="C", Grade1=95, Grade2=100, Grade3=98 },
+            new Student { Name="D", Grade1=60, Grade2=65, Grade3=58 }
+        };
+
+        Student best = roster[0];
+
+        foreach (var s in roster)
+        {
+            s.Print();
+            if (s.GetAverage() > best.GetAverage())
+                best = s;
+        }
+
+        Console.WriteLine($"Best: {best.Name}");
+    }
+}
